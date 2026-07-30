@@ -45,6 +45,22 @@ function badgesHtml(dish) {
     .join('');
 }
 
+/**
+ * Фото страви. Поки воно вантажиться (або якщо не завантажилось узагалі),
+ * під ним видно заглушку з емодзі — сторінка ніколи не лишається порожньою.
+ * onerror ховає картинку, залишаючи заглушку.
+ */
+function photoHtml(dish, width) {
+  return `
+    <div class="photo photo--${width > 700 ? 'lg' : 'sm'}">
+      <div class="photo__ph"><span>${dish.emoji}</span></div>
+      <img src="${dishPhoto(dish.photo, width)}" alt="${dish.name}"
+           loading="lazy" decoding="async"
+           onload="this.classList.add('is-loaded')"
+           onerror="this.remove()">
+    </div>`;
+}
+
 function renderDishes() {
   const grid = document.getElementById('menuGrid');
   const dishes = MENU_ITEMS.filter((d) => d.category === activeCategory);
@@ -54,7 +70,7 @@ function renderDishes() {
       (d) => `
     <article class="dish" data-id="${d.id}">
       <div class="dish__photo">
-        <div class="photo-ph"><span>${d.emoji}</span><em>Фото: ${d.name}</em></div>
+        ${photoHtml(d, 600)}
         <div class="badges">${badgesHtml(d)}</div>
       </div>
       <div class="dish__body">
@@ -97,8 +113,7 @@ function openDishModal(id) {
   document.getElementById('dmWeight').textContent = `Порція: ${modalDish.weight}`;
   document.getElementById('dmDesc').textContent = modalDish.full;
   document.getElementById('dmBadges').innerHTML = badgesHtml(modalDish);
-  document.getElementById('dmPhoto').innerHTML =
-    `<span>${modalDish.emoji}</span><em>Фото: ${modalDish.name}</em>`;
+  document.getElementById('dmPhoto').innerHTML = photoHtml(modalDish, 900);
   updateModalPrice();
 
   document.getElementById('dishModal').hidden = false;

@@ -9,7 +9,7 @@ const DELIVERY_PRICE = 60;        // вартість доставки, ₴
 const FREE_DELIVERY_FROM = 700;   // сума, від якої доставка безкоштовна, ₴
 
 const Cart = {
-  items: [],            // [{ id, name, price, emoji, qty }]
+  items: [],            // [{ id, name, price, emoji, photo, qty }]
   mode: 'delivery',     // 'delivery' | 'pickup'
   step: 'cart',         // 'cart' | 'checkout' | 'success'
 
@@ -69,7 +69,10 @@ const Cart = {
     if (found) {
       found.qty += qty;
     } else {
-      this.items.push({ id: dish.id, name: dish.name, price: dish.price, emoji: dish.emoji, qty });
+      this.items.push({
+        id: dish.id, name: dish.name, price: dish.price,
+        emoji: dish.emoji, photo: dish.photo, qty,
+      });
     }
     this.render();
     this.bump();
@@ -221,7 +224,11 @@ const Cart = {
       .map(
         (i) => `
       <div class="cart-item">
-        <div class="photo-ph"><span>${i.emoji}</span><em></em></div>
+        <div class="photo photo--thumb">
+          <div class="photo__ph"><span>${i.emoji}</span></div>
+          <img src="${dishPhoto(i.photo, 160, 1)}" alt="${i.name}" loading="lazy"
+               onload="this.classList.add('is-loaded')" onerror="this.remove()">
+        </div>
         <div>
           <div class="cart-item__name">${i.name}</div>
           <div class="cart-item__price">${i.price} ₴ / порція</div>

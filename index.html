@@ -47,7 +47,9 @@
   <!-- ══════════ HERO ══════════ -->
   <section class="hero" id="hero">
     <div class="hero__photo" aria-hidden="true">
-      <div class="photo-ph photo-ph--hero"><span>🍽️</span><em>Фото інтер'єру ресторану</em></div>
+      <!-- Фото інтер'єру: вантажиться першим, тому без lazy -->
+      <img src="https://images.unsplash.com/photo-1709548145082-04d0cde481d4?auto=format&amp;fit=crop&amp;w=1800&amp;h=1200&amp;q=75"
+           alt="" fetchpriority="high" decoding="async">
     </div>
     <div class="container hero__inner">
       <p class="hero__eyebrow">Європейська кухня · Київ · з 2014 року</p>
@@ -69,7 +71,10 @@
   <section class="section about" id="about">
     <div class="container about__grid">
       <div class="about__media">
-        <div class="photo-ph photo-ph--tall"><span>👨‍🍳</span><em>Шеф-кухар за роботою</em></div>
+        <figure class="photo photo--tall">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&amp;fit=crop&amp;w=900&amp;h=1150&amp;q=75"
+               alt="Шеф-кухар готує страву на кухні ресторану" loading="lazy" decoding="async">
+        </figure>
       </div>
       <div class="about__text">
         <p class="eyebrow">Про заклад</p>
@@ -178,11 +183,31 @@
         <h2 class="section__title">Атмосфера «Терракоти»</h2>
       </div>
       <div class="gallery__grid">
-        <div class="photo-ph gallery__item gallery__item--wide"><span>🍷</span><em>Головний зал увечері</em></div>
-        <div class="photo-ph gallery__item"><span>🌿</span><em>Літня тераса</em></div>
-        <div class="photo-ph gallery__item"><span>🔥</span><em>Відкрита кухня</em></div>
-        <div class="photo-ph gallery__item"><span>🕯️</span><em>VIP-кабінет</em></div>
-        <div class="photo-ph gallery__item gallery__item--wide"><span>🥖</span><em>Власна пекарня</em></div>
+        <figure class="gallery__item gallery__item--wide">
+          <img src="https://images.unsplash.com/photo-1728501650832-57bafbf10a37?auto=format&amp;fit=crop&amp;w=1200&amp;h=560&amp;q=75"
+               alt="Головний зал ресторану зі столиками" loading="lazy" decoding="async">
+          <figcaption>Головний зал увечері</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1773681092966-04cc821c6cea?auto=format&amp;fit=crop&amp;w=700&amp;h=560&amp;q=75"
+               alt="Столики на відкритій терасі" loading="lazy" decoding="async">
+          <figcaption>Літня тераса</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1588416820614-f8d6ac6cea56?auto=format&amp;fit=crop&amp;w=700&amp;h=560&amp;q=75"
+               alt="Професійна кухня ресторану" loading="lazy" decoding="async">
+          <figcaption>Відкрита кухня</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1769638913500-4a0b6ac4561a?auto=format&amp;fit=crop&amp;w=700&amp;h=560&amp;q=75"
+               alt="Довгий стіл в окремій залі для гостей" loading="lazy" decoding="async">
+          <figcaption>VIP-кабінет</figcaption>
+        </figure>
+        <figure class="gallery__item gallery__item--wide">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=1200&amp;h=560&amp;q=75"
+               alt="Свіжий хліб і випічка" loading="lazy" decoding="async">
+          <figcaption>Власна пекарня</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -266,7 +291,7 @@
     <div class="modal__overlay" data-close-modal></div>
     <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="dmName">
       <button class="modal__close" data-close-modal aria-label="Закрити">✕</button>
-      <div class="modal__media"><div class="photo-ph photo-ph--modal" id="dmPhoto"><span>🍽️</span><em>Фото страви</em></div></div>
+      <div class="modal__media" id="dmPhoto"></div>
       <div class="modal__body">
         <div class="badges" id="dmBadges"></div>
         <h3 id="dmName">Назва страви</h3>
