@@ -5,6 +5,10 @@
 зайнятих слотів. Реалізовано на чистих HTML, CSS і JavaScript — без фреймворків,
 збірок і залежностей.
 
+## 🔗 Демо
+
+**[schnnapster.github.io/restaurant-site](https://schnnapster.github.io/restaurant-site/)**
+
 ## 📸 Скріншот
 
 <!-- Додайте скріншот сайту сюди -->
