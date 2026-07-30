@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Терракота — ресторан європейської кухні | Меню, замовлення, бронювання</title>
+  <meta name="description" content="Ресторан «Терракота» — тепла атмосфера, авторська європейська кухня. Цифрове меню, онлайн-замовлення з доставкою та бронювання столика.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════ ШАПКА ══════════ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">
+        <span class="logo__mark">Т</span>
+        <span class="logo__text">Терракота<small>ресторан</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#menu" class="nav__link">Меню</a>
+        <a href="#booking" class="nav__link">Бронювання</a>
+        <a href="#about" class="nav__link">Про нас</a>
+        <a href="#contacts" class="nav__link">Контакти</a>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Іконка кошика з лічильником доданих позицій -->
+        <button class="cart-btn" id="cartBtn" aria-label="Відкрити кошик">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+
+        <button class="burger" id="burger" aria-label="Меню навігації">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero__photo" aria-hidden="true">
+      <div class="photo-ph photo-ph--hero"><span>🍽️</span><em>Фото інтер'єру ресторану</em></div>
+    </div>
+    <div class="container hero__inner">
+      <p class="hero__eyebrow">Європейська кухня · Київ · з 2014 року</p>
+      <h1 class="hero__title">Терракота</h1>
+      <p class="hero__slogan">Тепло глини, смак традицій. Страви, приготовані з любов’ю до деталей.</p>
+      <div class="hero__actions">
+        <a href="#menu" class="btn btn--primary">Дивитися меню</a>
+        <button class="btn btn--ghost" data-open-booking>Забронювати столик</button>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><strong>12</strong><span>років разом</span></div>
+        <div class="hero__stat"><strong>4.9</strong><span>рейтинг гостей</span></div>
+        <div class="hero__stat"><strong>40 хв</strong><span>середня доставка</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ПРО ЗАКЛАД ══════════ -->
+  <section class="section about" id="about">
+    <div class="container about__grid">
+      <div class="about__media">
+        <div class="photo-ph photo-ph--tall"><span>👨‍🍳</span><em>Шеф-кухар за роботою</em></div>
+      </div>
+      <div class="about__text">
+        <p class="eyebrow">Про заклад</p>
+        <h2 class="section__title">Кухня, до якої хочеться повертатися</h2>
+        <p>«Терракота» — це сімейний ресторан у центрі Києва, де класична європейська кухня зустрічається з українськими продуктами. Ми працюємо з локальними фермерами, печемо хліб щоранку та готуємо соуси з нуля.</p>
+        <p>Наш зал спроєктований так, щоб було затишно і на побаченні вдвох, і на великій родинній вечері. Влітку відкриваємо терасу з видом на старий сад.</p>
+        <ul class="about__list">
+          <li><strong>Локальні продукти</strong> — овочі та мʼясо від перевірених господарств</li>
+          <li><strong>Власна пекарня</strong> — хліб і десерти щодня свіжі</li>
+          <li><strong>Дитяча зона</strong> — щоб батьки могли повечеряти спокійно</li>
+        </ul>
+        <button class="btn btn--primary" data-open-booking>Забронювати столик</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ МЕНЮ ══════════ -->
+  <section class="section section--tint menu" id="menu">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Наше меню</p>
+        <h2 class="section__title">Оберіть страву до смаку</h2>
+        <p class="section__lead">Усі позиції доступні для замовлення з доставкою та самовивозом. Натисніть на картку, щоб побачити повний опис.</p>
+      </div>
+
+      <!-- Таби категорій (на мобільних прокручуються горизонтально) -->
+      <div class="tabs" id="menuTabs" role="tablist"></div>
+
+      <!-- Сітка карток страв — рендериться у script.js -->
+      <div class="menu__grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ БРОНЮВАННЯ ══════════ -->
+  <section class="section booking" id="booking">
+    <div class="container booking__grid">
+      <div class="booking__intro">
+        <p class="eyebrow">Бронювання</p>
+        <h2 class="section__title">Забронюйте столик заздалегідь</h2>
+        <p>Оберіть дату, час і зону — ми підготуємо столик до вашого приходу. Бронювання підтверджуємо дзвінком протягом 15 хвилин.</p>
+        <div class="booking__zones">
+          <div class="zone-card"><span>🪟</span><strong>Основний зал</strong><em>28 столиків, панорамні вікна</em></div>
+          <div class="zone-card"><span>🌿</span><strong>Літня тераса</strong><em>Відкрита з травня по вересень</em></div>
+          <div class="zone-card"><span>🕯️</span><strong>VIP-кабінет</strong><em>Окрема кімната до 10 гостей</em></div>
+        </div>
+      </div>
+
+      <!-- Форма бронювання -->
+      <form class="booking__form" id="bookingForm" novalidate>
+        <div class="field">
+          <label for="bkDate">Дата візиту</label>
+          <input type="date" id="bkDate" required>
+        </div>
+
+        <div class="field">
+          <label for="bkZone">Зона</label>
+          <select id="bkZone" required>
+            <option value="hall">Основний зал</option>
+            <option value="terrace">Літня тераса</option>
+            <option value="vip">VIP-кабінет</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Час</label>
+          <!-- Слоти з кроком 30 хв; зайняті — недоступні -->
+          <div class="slots" id="bkSlots"></div>
+          <p class="field__hint" id="bkSlotsHint">Оберіть дату та зону, щоб побачити вільні слоти.</p>
+        </div>
+
+        <div class="field">
+          <label>Кількість гостей</label>
+          <div class="counter">
+            <button type="button" class="counter__btn" id="bkGuestMinus" aria-label="Менше гостей">−</button>
+            <span class="counter__value" id="bkGuests">2</span>
+            <button type="button" class="counter__btn" id="bkGuestPlus" aria-label="Більше гостей">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bkName">Ваше імʼя</label>
+          <input type="text" id="bkName" placeholder="Олена" required>
+        </div>
+
+        <div class="field">
+          <label for="bkPhone">Телефон</label>
+          <input type="tel" id="bkPhone" placeholder="+380 XX XXX XX XX" required>
+        </div>
+
+        <div class="field field--full">
+          <label for="bkNote">Побажання <small>(необовʼязково)</small></label>
+          <textarea id="bkNote" rows="3" placeholder="Столик біля вікна, дитячий стільчик, святкуємо день народження…"></textarea>
+        </div>
+
+        <p class="form__error" id="bkError" hidden></p>
+        <button type="submit" class="btn btn--primary btn--full">Забронювати</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════ ГАЛЕРЕЯ ══════════ -->
+  <section class="section section--tint gallery" id="gallery">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Галерея</p>
+        <h2 class="section__title">Атмосфера «Терракоти»</h2>
+      </div>
+      <div class="gallery__grid">
+        <div class="photo-ph gallery__item gallery__item--wide"><span>🍷</span><em>Головний зал увечері</em></div>
+        <div class="photo-ph gallery__item"><span>🌿</span><em>Літня тераса</em></div>
+        <div class="photo-ph gallery__item"><span>🔥</span><em>Відкрита кухня</em></div>
+        <div class="photo-ph gallery__item"><span>🕯️</span><em>VIP-кабінет</em></div>
+        <div class="photo-ph gallery__item gallery__item--wide"><span>🥖</span><em>Власна пекарня</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ВІДГУКИ ══════════ -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Відгуки</p>
+        <h2 class="section__title">Що кажуть наші гості</h2>
+      </div>
+      <div class="reviews__grid">
+        <article class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>«Найкращий борщ у місті — саме такий, як готувала бабуся. А стейк рібай приготували ідеально, точно як просили. Повернемося обовʼязково.»</p>
+          <footer><div class="avatar">О</div><div><strong>Олена Ковальчук</strong><span>відвідала у червні</span></div></footer>
+        </article>
+        <article class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>«Замовляли доставку на офіс — усе приїхало гарячим за 35 хвилин. Паста карбонара просто чудова, порції великі. Дуже зручний сайт для замовлення.»</p>
+          <footer><div class="avatar">Д</div><div><strong>Дмитро Савченко</strong><span>замовляв доставку</span></div></footer>
+        </article>
+        <article class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>«Святкували річницю у VIP-кабінеті. Персонал уважний, музика тиха, свічки — атмосфера неймовірна. Окремо дякую за шоколадний фондан.»</p>
+          <footer><div class="avatar">І</div><div><strong>Ірина Мельник</strong><span>бронювала VIP-кабінет</span></div></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ФУТЕР ══════════ -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <a href="#hero" class="logo logo--light">
+          <span class="logo__mark">Т</span>
+          <span class="logo__text">Терракота<small>ресторан</small></span>
+        </a>
+        <p class="footer__about">Європейська кухня з українським характером. Готуємо щодня з 10:00 до 23:00.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Telegram">TG</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h3>Контакти</h3>
+        <p><strong>Адреса:</strong><br>м. Київ, вул. Ярославів Вал, 21</p>
+        <p><strong>Телефон:</strong><br><a href="tel:+380441234567">+380 44 123 45 67</a></p>
+        <p><strong>Email:</strong><br><a href="mailto:hello@terrakota.ua">hello@terrakota.ua</a></p>
+      </div>
+
+      <div class="footer__col">
+        <h3>Години роботи</h3>
+        <ul class="hours">
+          <li><span>Пн — Чт</span><b>10:00 — 23:00</b></li>
+          <li><span>Пт — Сб</span><b>10:00 — 01:00</b></li>
+          <li><span>Неділя</span><b>11:00 — 22:00</b></li>
+          <li><span>Кухня</span><b>до 22:00</b></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__col--map">
+        <h3>Ми на карті</h3>
+        <div class="map-ph">
+          <span>📍</span>
+          <em>вул. Ярославів Вал, 21<br>5 хвилин від м. «Золоті ворота»</em>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 Ресторан «Терракота». Усі права захищені.</p>
+      <p>Розроблено з любовʼю до смачної їжі</p>
+    </div>
+  </footer>
+
+  <!-- ══════════ МОДАЛКА СТРАВИ ══════════ -->
+  <div class="modal" id="dishModal" hidden>
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="dmName">
+      <button class="modal__close" data-close-modal aria-label="Закрити">✕</button>
+      <div class="modal__media"><div class="photo-ph photo-ph--modal" id="dmPhoto"><span>🍽️</span><em>Фото страви</em></div></div>
+      <div class="modal__body">
+        <div class="badges" id="dmBadges"></div>
+        <h3 id="dmName">Назва страви</h3>
+        <p class="modal__weight" id="dmWeight">—</p>
+        <p class="modal__desc" id="dmDesc">Опис</p>
+        <div class="modal__foot">
+          <div class="counter">
+            <button type="button" class="counter__btn" id="dmMinus" aria-label="Менше">−</button>
+            <span class="counter__value" id="dmQty">1</span>
+            <button type="button" class="counter__btn" id="dmPlus" aria-label="Більше">+</button>
+          </div>
+          <span class="modal__price" id="dmPrice">0 ₴</span>
+        </div>
+        <button class="btn btn--primary btn--full" id="dmAdd">Додати в кошик</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ КОШИК (DRAWER) ══════════ -->
+  <div class="drawer" id="cartDrawer" hidden>
+    <div class="drawer__overlay" data-close-cart></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="Кошик замовлення">
+      <header class="drawer__head">
+        <h3>Ваше замовлення</h3>
+        <button class="drawer__close" data-close-cart aria-label="Закрити кошик">✕</button>
+      </header>
+
+      <!-- Крок 1: список страв і спосіб отримання -->
+      <div class="drawer__body" id="cartStep">
+        <div class="cart__list" id="cartList"></div>
+
+        <div class="cart__empty" id="cartEmpty">
+          <span>🛒</span>
+          <p>Кошик поки що порожній</p>
+          <button class="btn btn--ghost" data-close-cart>Перейти до меню</button>
+        </div>
+
+        <div class="cart__options" id="cartOptions">
+          <!-- Перемикач: доставка / самовивіз -->
+          <div class="switch" id="deliverySwitch">
+            <button type="button" class="switch__btn is-active" data-mode="delivery">🛵 Доставка</button>
+            <button type="button" class="switch__btn" data-mode="pickup">🏃 Самовивіз</button>
+          </div>
+
+          <!-- Поле адреси показується лише для доставки -->
+          <div class="field" id="addressField">
+            <label for="cartAddress">Адреса доставки</label>
+            <input type="text" id="cartAddress" placeholder="вул. Хрещатик, 1, кв. 5">
+            <p class="field__hint">Доставка 60 ₴. Безкоштовно при замовленні від 700 ₴.</p>
+          </div>
+
+          <!-- Вибір часу готовності показується лише для самовивозу -->
+          <div class="field" id="pickupField" hidden>
+            <label for="cartPickupTime">Час готовності</label>
+            <select id="cartPickupTime"></select>
+            <p class="field__hint">Адреса: вул. Ярославів Вал, 21</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Крок 2: форма оформлення -->
+      <div class="drawer__body" id="checkoutStep" hidden>
+        <button class="link-back" id="backToCart">← Назад до кошика</button>
+        <form id="checkoutForm" novalidate>
+          <div class="field">
+            <label for="ckName">Імʼя</label>
+            <input type="text" id="ckName" placeholder="Андрій" required>
+          </div>
+          <div class="field">
+            <label for="ckPhone">Телефон</label>
+            <input type="tel" id="ckPhone" placeholder="+380 XX XXX XX XX" required>
+          </div>
+          <div class="field">
+            <label for="ckComment">Коментар до замовлення</label>
+            <textarea id="ckComment" rows="3" placeholder="Подзвоніть за 10 хвилин, без цибулі…"></textarea>
+          </div>
+          <div class="field">
+            <label>Спосіб оплати</label>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="pay" value="cash" checked><span>💵 Готівкою</span></label>
+              <label class="radio"><input type="radio" name="pay" value="card"><span>💳 Карткою курʼєру</span></label>
+            </div>
+          </div>
+          <p class="form__error" id="ckError" hidden></p>
+        </form>
+      </div>
+
+      <!-- Крок 3: підтвердження -->
+      <div class="drawer__body drawer__body--center" id="successStep" hidden>
+        <div class="success">
+          <div class="success__icon">✓</div>
+          <h4>Замовлення прийнято!</h4>
+          <p class="success__num">№ <strong id="orderNumber">—</strong></p>
+          <p id="orderEta">—</p>
+          <p class="success__note">Ми зателефонуємо для підтвердження протягом кількох хвилин.</p>
+          <button class="btn btn--primary btn--full" data-close-cart>Чудово, дякую</button>
+        </div>
+      </div>
+
+      <!-- Підсумок і головна кнопка -->
+      <footer class="drawer__foot" id="cartFoot">
+        <div class="sum"><span>Страви</span><b id="sumItems">0 ₴</b></div>
+        <div class="sum" id="sumDeliveryRow"><span>Доставка</span><b id="sumDelivery">0 ₴</b></div>
+        <div class="sum sum--total"><span>До сплати</span><b id="sumTotal">0 ₴</b></div>
+        <button class="btn btn--primary btn--full" id="cartMainBtn">Оформити замовлення</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ══════════ МОДАЛКА ПІДТВЕРДЖЕННЯ БРОНЮВАННЯ ══════════ -->
+  <div class="modal" id="bookingModal" hidden>
+    <div class="modal__overlay" data-close-booking></div>
+    <div class="modal__box modal__box--sm" role="dialog" aria-modal="true">
+      <button class="modal__close" data-close-booking aria-label="Закрити">✕</button>
+      <div class="success">
+        <div class="success__icon">✓</div>
+        <h4>Столик заброньовано!</h4>
+        <dl class="booking-summary" id="bkSummary"></dl>
+        <p class="success__note">Ми зателефонуємо для підтвердження протягом 15 хвилин. Столик тримаємо 20 хвилин після часу бронювання.</p>
+        <button class="btn btn--primary btn--full" data-close-booking>Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Спливаюче повідомлення про додавання в кошик -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="menu-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="booking.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

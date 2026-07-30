@@ -1,0 +1,29 @@
+# Залежності
+node_modules/
+package-lock.json
+
+# Системні файли ОС
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редактори та IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Логи
+*.log
+npm-debug.log*
+
+# Змінні оточення
+.env
+.env.local
+
+# Тимчасові файли та збірка
+dist/
+build/
+tmp/
+.cache/
