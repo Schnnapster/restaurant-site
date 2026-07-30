@@ -26,6 +26,11 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Атрибут hidden завжди має ховати елемент: інакше правила на кшталт
+   .modal { display: grid } перекривають його, і невидимі модалки
+   продовжують перехоплювати кліки по сторінці. */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
 
 body {
@@ -406,6 +411,17 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight:
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 body.no-scroll { overflow: hidden; }
+
+/* Повага до системного налаштування «зменшити рух»: вимикаємо анімації,
+   щоб положення панелей ніколи не залежало від їх програвання. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ============================================================
    АДАПТИВНІСТЬ
